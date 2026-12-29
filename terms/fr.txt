@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# The French words of Beonux. English = French; | stands between two right forms.
+
+# A text of its own has exactly this French.
+[whole]
+Accessibility = Accessibilité
+Appearance = Apparence
+Apps = Applications
+Bar = Barre
+Battery & power = Batterie et énergie
+Clipboard = Presse-papiers
+Dark = Sombre
+Device = Appareil
+Devices = Appareils
+Displays = Écrans
+Files = Fichiers
+Firewall = Pare-feu
+Launcher = Lanceur
+Location = Position
+Lock = Verrouiller
+Overview = Vue d’ensemble
+Pair = Jumeler
+Password = Mot de passe
+Plugged in = Sur secteur
+Preview = Aperçu
+Reduce motion = Réduire les mouvements
+Restart = Redémarrer
+Screen time = Temps d’écran
+Screenshot = Capture d’écran
+Settings = Paramètres
+Shut down = Éteindre
+Sign out = Fermer la session
+Sleep = Mettre en veille
+Software update = Mise à jour logicielle
+Tile = Mosaïque
+Trash = Corbeille
+Updates = Mises à jour
+Wallpaper = Fond d’écran
+Workspaces = Espaces de travail
+
+# These hold inside a sentence too.
+[inside]
+Control centre = Centre de contrôle
+Lock screen = Écran de verrouillage
+Night light = Éclairage nocturne
+System Settings = Paramètres système
+
+# Names stay as they are.
+[kept]
+Beonux
+Beonux AI
+Hey Beonux
+Bluetooth
+Dock
+Wi-Fi

@@ -1,0 +1,22 @@
+[package]
+name = "beonux-i18n"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.89.0"
+description = "The words of every Beonux translation, its style rules, and one check for both"
+license = "(MIT OR Apache-2.0) AND Unicode-3.0"
+repository = "https://github.com/beonux/beonux-i18n"
+publish = false
+
+[lib]
+name = "beonux_i18n"
+
+[[bench]]
+name = "check"
+harness = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
