@@ -8,6 +8,7 @@
 Accessibility = Accessibilité
 Appearance = Apparence
 Apps = Applications
+Audio Player = Lecteur audio
 Balloon = Montgolfière
 Bar = Barre
 Battery & power = Batterie et énergie
@@ -42,6 +43,7 @@ Software update = Mise à jour logicielle
 Tile = Mosaïque
 Trash = Corbeille
 Updates = Mises à jour
+Video Player = Lecteur vidéo
 Wallpaper = Fond d’écran
 Workspaces = Espaces de travail
 
