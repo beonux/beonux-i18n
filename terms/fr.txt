@@ -8,8 +8,10 @@
 Accessibility = Accessibilité
 Appearance = Apparence
 Apps = Applications
+Balloon = Montgolfière
 Bar = Barre
 Battery & power = Batterie et énergie
+Bay = Baie
 Clipboard = Presse-papiers
 Dark = Sombre
 Device = Appareil
@@ -18,12 +20,14 @@ Displays = Écrans
 Files = Fichiers
 Firewall = Pare-feu
 Focus = Concentration
+Golden light = Lumière dorée
 Launcher = Lanceur
 Location = Position
 Lock = Verrouiller
 Overview = Vue d’ensemble
 Pair = Jumeler
 Password = Mot de passe
+Peak = Sommet
 Plugged in = Sur secteur
 Preview = Aperçu
 Reduce motion = Réduire les mouvements
@@ -56,9 +60,3 @@ Hey Beonux
 Bluetooth
 Dock
 Wi-Fi
-
-# Proposed, and not checked until the owner has read them:
-# Balloon = Montgolfière
-# Peak = Sommet
-# Bay = Baie
-# Golden light = Lumière dorée
