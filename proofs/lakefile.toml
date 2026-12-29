@@ -1,0 +1,6 @@
+name = "i18n_proofs"
+version = "0.0.1"
+defaultTargets = ["I18nProofs"]
+
+[[lean_lib]]
+name = "I18nProofs"

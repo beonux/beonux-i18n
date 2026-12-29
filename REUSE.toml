@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+version = 1
+
+# Files that cannot or do not name their own licence. zones/fr.txt does: its
+# names come from the Unicode CLDR.
+[[annotations]]
+path = ["**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau and Beonux contributors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"

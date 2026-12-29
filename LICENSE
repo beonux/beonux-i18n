@@ -1,0 +1,19 @@
+Original Beonux work in this repository is dual-licensed at your option under
+either:
+
+- The MIT License (LICENSES/MIT.txt)
+- The Apache License, Version 2.0 (LICENSES/Apache-2.0.txt)
+
+The French names of cities in zones/fr.txt come from the Unicode CLDR, under
+the Unicode License v3 (LICENSES/Unicode-3.0.txt). Keep that notice with every
+copy of the file, and with every program that contains it.
+
+SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+SPDX-License-Identifier: (MIT OR Apache-2.0) AND Unicode-3.0
+
+Unless you explicitly state otherwise, any contribution intentionally submitted
+for inclusion in this repository shall be dual-licensed as above, without any
+additional terms or conditions.
+
+Beonux artwork, icons, logos, and trademarks retain separate terms as documented
+in beonux/beonux-icons.
