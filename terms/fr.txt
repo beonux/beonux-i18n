@@ -17,6 +17,7 @@ Devices = Appareils
 Displays = Écrans
 Files = Fichiers
 Firewall = Pare-feu
+Focus = Concentration
 Launcher = Lanceur
 Location = Position
 Lock = Verrouiller
@@ -55,3 +56,9 @@ Hey Beonux
 Bluetooth
 Dock
 Wi-Fi
+
+# Proposed, and not checked until the owner has read them:
+# Balloon = Montgolfière
+# Peak = Sommet
+# Bay = Baie
+# Golden light = Lumière dorée
