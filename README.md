@@ -66,7 +66,7 @@ cd beonux-i18n
 make build
 ```
 
-The program is then `target/release/beonux-i18n`.
+The program is then `target/release/beonux-i18n`. `sudo make install` puts it and its manual page under `/usr/local`; [the page for packagers](docs/PACKAGING.md) says more.
 
 ---
 
@@ -229,8 +229,10 @@ The program reads the files you name and writes to the terminal. It opens no net
 
 ## Documentation
 
+- [User manual](docs/USER-MANUAL.md): each rule, with an example
 - [How it is built](docs/ARCHITECTURE.md)
 - [Where the city names come from](docs/CITIES.md)
+- [Packaging](docs/PACKAGING.md)
 - [How to propose a word or a rule](CONTRIBUTING.md)
 - [Beonux organisation](https://github.com/beonux)
 

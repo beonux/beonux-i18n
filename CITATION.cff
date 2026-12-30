@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+cff-version: 1.2.0
+title: beonux-i18n
+message: >-
+  If you refer to beonux-i18n in research or writing, please cite it
+  with these details.
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/beonux/beonux-i18n
+url: https://github.com/beonux/beonux-i18n
+abstract: >-
+  One word list and one check for the French texts of a family of
+  programs: words, spaces, marks and places to fill in.
+keywords:
+  - french
+  - typography
+  - translation
+  - rust
+  - beonux
+license:
+  - MIT
+  - Apache-2.0
+  - Unicode-3.0
+version: 0.0.1
