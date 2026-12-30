@@ -3,6 +3,9 @@
 
 //! What the rules and the word list find, one text at a time.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_i18n::catalog::{self, Entry};
 use beonux_i18n::terms::{self, Words};
 use beonux_i18n::{check, cities, exceptions};

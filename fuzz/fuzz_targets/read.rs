@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 //! No file, right or wrong, makes the reader or a rule stop the program.
+
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
 #![no_main]
 
 use beonux_i18n::{catalog, check, exceptions, terms::Words};

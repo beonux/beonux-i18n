@@ -3,6 +3,9 @@
 
 //! The program. Everything it does is in `beonux_i18n::cli`.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_i18n::cli;
 use std::process::ExitCode;
 

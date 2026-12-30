@@ -3,6 +3,9 @@
 
 //! The command as a person calls it.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_i18n::cli::{run, Answer, USAGE};
 use std::process::Command;
 

@@ -15,8 +15,9 @@
 //! let found = check(&entries);
 //! assert_eq!(found[0].rule, "word");
 //! ```
+
 #![forbid(unsafe_code)]
-#![deny(missing_docs)]
+#![warn(missing_docs)]
 
 pub mod catalog;
 pub mod cities;

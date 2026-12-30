@@ -4,6 +4,9 @@
 //! How long each public step takes on a file as long as the one of the shell.
 //! `make bench` prints the middle of nine rounds.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_i18n::{catalog, check, cities, cli, exceptions, terms::Words, Finding};
 use std::hint::black_box;
 use std::time::Instant;
