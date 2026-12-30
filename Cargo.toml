@@ -6,6 +6,9 @@ rust-version = "1.85"
 description = "The words of every Beonux translation, its style rules, and one check for both"
 license = "(MIT OR Apache-2.0) AND Unicode-3.0"
 repository = "https://github.com/beonux/beonux-i18n"
+readme = "README.md"
+keywords = ["beonux", "french", "localization", "translation"]
+categories = ["localization", "command-line-utilities"]
 publish = false
 
 [lib]
