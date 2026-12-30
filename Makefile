@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 # make test      everything that must pass before a push; CI runs the same
+# make install   put the program, its manual page and the licences under DESTDIR
 # make coverage  every line, function and region is reached by a test
 # make bench     how long each public step takes
 # make seeds     every kept input once through its fuzz target, with normal Rust
@@ -10,7 +11,7 @@
 # make anneal    what is proved about the compiled Rust, checked by Anneal
 # make licences  every file names its licence (reuse)
 
-.PHONY: check test fmt lint doc deny complexity dependencies names pages coverage bench seeds fuzz lean anneal licences build install clean
+.PHONY: check test fmt lint doc deny complexity dependencies names pages coverage bench seeds fuzz lean anneal licences build install verify-install clean
 PREFIX ?= /usr/local
 DESTDIR ?=
 
@@ -46,6 +47,8 @@ pages:
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check-diagrams.py
+	@python3 -I scripts/check_links.py
+	@python3 -I scripts/check_versions.py
 
 coverage:
 	@cargo llvm-cov --locked --fail-under-lines 100 --fail-under-functions 100 --fail-under-regions 100
@@ -78,6 +81,14 @@ build:
 
 install: build
 	@install -Dm0755 target/release/beonux-i18n "$(DESTDIR)$(PREFIX)/bin/beonux-i18n"
+	@install -Dm0644 man/beonux-i18n.1 "$(DESTDIR)$(PREFIX)/share/man/man1/beonux-i18n.1"
+	@install -Dm0644 -t "$(DESTDIR)$(PREFIX)/share/licenses/beonux-i18n" \
+		LICENSES/MIT.txt LICENSES/Apache-2.0.txt LICENSES/Unicode-3.0.txt
+
+verify-install:
+	@$(MAKE) --no-print-directory install PREFIX=/usr DESTDIR="$(CURDIR)/target/stage"
+	@python3 -I scripts/check_install.py target/stage
+	@python3 -I scripts/check_manual.py man/beonux-i18n.1 target/stage/usr/bin/beonux-i18n
 
 clean:
 	@cargo clean

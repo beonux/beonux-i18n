@@ -1,0 +1,69 @@
+.\" SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+.\" SPDX-License-Identifier: MIT OR Apache-2.0
+.TH BEONUX-I18N 1 2026-12-30 "beonux-i18n 0.0.1" "User Commands"
+.SH NAME
+beonux-i18n \- check the French texts of a program
+.SH SYNOPSIS
+.B beonux-i18n check
+.RB [ \-\-except
+.IR FILE ]
+.IR FILE ...
+.br
+.B beonux-i18n compare
+.I FILE FILE\fR...
+.br
+.B beonux-i18n city
+.I ZONE
+.br
+.B beonux-i18n \-\-version
+.SH DESCRIPTION
+The program reads files with English texts and their French, and says where a text breaks a rule of French typography or uses another word than the rest of Beonux.
+It changes no file.
+.SH COMMANDS
+.TP
+.B check
+Check each file against the rules and the word list.
+With
+.B \-\-except
+the texts in that file may break the rule that stands before them.
+.TP
+.B compare
+Show each English text that has more than one French form.
+It needs two files or more.
+.TP
+.B city
+Print the French name of the city of a time zone, such as Europe/London.
+A city without a name in the list keeps its own.
+.SH FILES TO CHECK
+A file that ends in
+.I .json
+holds
+.B {\(dqEnglish\(dq: \(dqFrench\(dq}
+or
+.BR "{\(dqcontext\(dq: {\(dqEnglish\(dq: \(dqFrench\(dq}}" .
+Any other file holds one text on each line, as
+.BR "English = French" .
+Lines that begin with # are remarks.
+.PP
+A file of exceptions holds one on each line, as
+.BR "rule: English text" .
+An exception that nothing needs any more is a fault.
+.SH EXIT STATUS
+.TP
+.B 0
+All is right.
+.TP
+.B 1
+There is something to repair.
+.TP
+.B 2
+The call is wrong, or a file cannot be read.
+.SH EXAMPLES
+.nf
+beonux-i18n check \-\-except exceptions.txt fr.txt
+beonux-i18n city Europe/London
+.fi
+.SH REPORTING BUGS
+https://github.com/beonux/beonux-i18n/issues
+.SH SEE ALSO
+The rules, each with an example: https://github.com/beonux/beonux-i18n/blob/main/docs/USER-MANUAL.md

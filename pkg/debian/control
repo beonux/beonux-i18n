@@ -1,0 +1,16 @@
+Source: beonux-i18n
+Section: devel
+Priority: optional
+Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+Build-Depends: cargo (>= 1.85) | rustup
+Standards-Version: 4.7.2
+Homepage: https://github.com/beonux/beonux-i18n
+Rules-Requires-Root: no
+
+Package: beonux-i18n
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends}
+Description: check the French texts of a program
+ The program reads files with English texts and their French, and says where a
+ text breaks a rule of French typography or uses another word than the rest of
+ Beonux.

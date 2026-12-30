@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+pkgname=beonux-i18n
+pkgver=0.0.1
+pkgrel=1
+pkgdesc='Check the French texts of a program'
+arch=('x86_64' 'aarch64')
+url='https://github.com/beonux/beonux-i18n'
+license=('(MIT OR Apache-2.0) AND Unicode-3.0')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
+# Cargo strips the program.
+options=('!debug' '!lto')
+source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+# scripts/release.sh writes the checksum of a release into its own copy of this file.
+sha256sums=('SKIP')
+
+export CARGO_NET_OFFLINE=true
+
+# No folder of the computer that builds stays in the program.
+_enter() {
+    cd "$srcdir/$pkgname-$pkgver"
+    export RUSTFLAGS="--remap-path-prefix=$srcdir=/usr/src"
+}
+
+build() {
+    _enter
+    make build
+}
+
+check() {
+    _enter
+    cargo test --frozen
+}
+
+package() {
+    _enter
+    make install PREFIX=/usr DESTDIR="$pkgdir"
+}
