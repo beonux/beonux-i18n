@@ -8,3 +8,4 @@ All notable changes to this project will be documented in this file.
 - Add the rules of French typography and one check for files of `English = French` and for JSON.
 - Add exceptions, which fail when nothing needs them any more.
 - Add French names of cities for time zones, from the Unicode CLDR.
+- Let Rust 1.85 build the program, the version of Debian Stable.

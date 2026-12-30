@@ -17,7 +17,7 @@
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-i18n"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-i18n?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/19064"><img src="https://img.shields.io/cii/percentage/19064?style=for-the-badge&amp;label=OpenSSF%20Best%20Practices&amp;logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="License: MIT OR Apache-2.0" height="28" /></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/Rust-1.89-93450a.svg?style=for-the-badge&amp;logo=rust" alt="Rust 1.89 or later" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Rust-1.85-93450a.svg?style=for-the-badge&amp;logo=rust" alt="Rust 1.85 or later" height="28" /></a>
 </p>
 
 <p align="center">
@@ -72,7 +72,7 @@ The program is then `target/release/beonux-i18n`.
 
 ## Requirements
 
-Rust 1.89 or later, Git and Make. The program uses no other crates.
+Rust 1.85 or later, the version of Debian Stable, Git and Make. The program uses no other crates.
 
 ---
 
