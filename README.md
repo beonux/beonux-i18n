@@ -235,6 +235,7 @@ The program reads the files you name and writes to the terminal. It opens no net
 
 - [User manual](docs/USER-MANUAL.md): each rule, with an example
 - [How it is built](docs/ARCHITECTURE.md)
+- [Dependencies](docs/DEPENDENCIES.md): what comes from elsewhere, and why
 - [Where the city names come from](docs/CITIES.md)
 - [Packaging](docs/PACKAGING.md)
 - [How to propose a word or a rule](CONTRIBUTING.md)
