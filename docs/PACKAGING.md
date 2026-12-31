@@ -12,7 +12,7 @@ A release has these files, and `SHA256SUMS` over all of them:
 | :--- | :--- |
 | `beonux-i18n-VERSION.tar.gz` | The source, as Git has it at the tag. It needs no crates, so there is nothing else to fetch |
 | `beonux-i18n-VERSION-x86_64-linux.tar.gz`, `-aarch64-linux.tar.gz` | The built files, laid out as below |
-| `beonux-i18n-VERSION.spdx.json` | The list of parts |
+| `beonux-i18n-VERSION.spdx.json`, `beonux-i18n-VERSION.cdx.json` | The list of parts, as SPDX and as CycloneDX |
 | `PKGBUILD` | The recipe for Arch, with the checksum of this release |
 
 There is no static program for musl: the built files need the C library of glibc. On Alpine Linux and other systems with musl, build it from the source.
