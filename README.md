@@ -61,7 +61,7 @@
 ## Install
 
 ```sh
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-i18n.git
+git clone https://github.com/beonux/beonux-i18n.git
 cd beonux-i18n
 make build
 ```
@@ -229,13 +229,13 @@ make coverage
 
 ## Security
 
-The program reads the files you name and writes to the terminal. It opens no network connection and holds no unsafe code. Use the [security policy](SECURITY.md) for vulnerability reports.
+The program reads the files you name and writes to the terminal. It opens no network connection and holds no unsafe code. What could go wrong, and what stops it, is in the [threat model](docs/THREAT_MODEL.md). Use the [security policy](SECURITY.md) for vulnerability reports.
 
 ---
 
 ## Documentation
 
-- [User manual](docs/USER-MANUAL.md): each rule, with an example
+- [User manual](docs/USER-MANUAL.md): each rule, with an example. Also [in the Beonux handbook](https://docs.beonux.com/manuals/i18n/) from release 0.0.1 on
 - [How it is built](docs/ARCHITECTURE.md)
 - [Dependencies](docs/DEPENDENCIES.md): what comes from elsewhere, and why
 - [Check who signed it](docs/VERIFYING.md): commits, tags and files

@@ -69,6 +69,49 @@ fn two_forms_of_one_word_are_shown() {
 }
 
 #[test]
+fn no_text_gives_orders_to_the_terminal() {
+    // A file of translations comes from many hands. Its signs are shown, and never obeyed.
+    let file = |name: &str| match name {
+        "one.json" => Ok("{\"Save\\u001b[2J\": \"Sauver\\n::error::no !\"}".into()),
+        "two.json" => Ok("{\"Save\\u001b[2J\": \"Garder\\u202e\"}".into()),
+        "wrong\u{1b}[31m" => Err(format!("{name}: nobody can read it")),
+        _ => Ok("word: Never\u{7}\n".into()),
+    };
+    let call = |words: &[&str]| {
+        run(
+            &words.iter().map(ToString::to_string).collect::<Vec<_>>(),
+            &file,
+        )
+    };
+    for (words, shown) in [
+        (
+            &["check", "one.json"][..],
+            "\n    Save\\u{1b}[2J\n    Sauver\\n::error::no !\n",
+        ),
+        (
+            &["check", "--except", "list\u{1b}", "two.json"],
+            "any more: word: Never\\u{7}\n",
+        ),
+        (
+            &["compare", "one.json", "two.json"],
+            "    Garder\\u{202e}  (two.json)\n",
+        ),
+        (
+            &["check", "wrong\u{1b}[31m"],
+            "wrong\\u{1b}[31m: nobody can read it\n",
+        ),
+        (&["city", "Europe/\u{1b}[31mParis"], "\\u{1b}[31mParis\n"),
+    ] {
+        let text = call(words).text;
+        assert!(text.contains(shown), "{text:?}");
+        assert!(
+            text.chars().all(|sign| sign == '\n' || !sign.is_control()),
+            "{text:?}"
+        );
+    }
+}
+
+#[test]
 fn a_city_is_named() {
     assert_eq!(call("city Europe/London"), answer(0, "Londres\n"));
     assert_eq!(call("city America/New_York"), answer(0, "New York\n"));

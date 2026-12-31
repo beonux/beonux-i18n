@@ -96,7 +96,11 @@ uninstall:
 		"$(DESTDIR)$(PREFIX)/share/fish/vendor_completions.d/beonux-i18n.fish" \
 		"$(DESTDIR)$(PREFIX)/share/man/man1/beonux-i18n.1" \
 		"$(DESTDIR)$(PREFIX)/share/zsh/site-functions/_beonux-i18n"
-	@rm -rf "$(DESTDIR)$(PREFIX)/share/licenses/beonux-i18n"
+	@rm -f "$(DESTDIR)$(PREFIX)/share/licenses/beonux-i18n/MIT.txt" \
+		"$(DESTDIR)$(PREFIX)/share/licenses/beonux-i18n/Apache-2.0.txt" \
+		"$(DESTDIR)$(PREFIX)/share/licenses/beonux-i18n/Unicode-3.0.txt"
+	@# A folder goes only when it is empty: what somebody else put there stays.
+	@rmdir "$(DESTDIR)$(PREFIX)/share/licenses/beonux-i18n" 2>/dev/null || true
 
 verify-install:
 	@rm -rf target/stage
@@ -104,8 +108,12 @@ verify-install:
 	@python3 -I scripts/check_install.py target/stage
 	@python3 -I scripts/check_manual.py man/beonux-i18n.1 target/stage/usr/bin/beonux-i18n
 	@python3 -I scripts/check_completions.py target/stage/usr/bin/beonux-i18n
+	@touch target/stage/usr/share/licenses/beonux-i18n/of-somebody-else
+	@$(MAKE) --no-print-directory uninstall PREFIX=/usr DESTDIR="$(CURDIR)/target/stage"
+	@rm target/stage/usr/share/licenses/beonux-i18n/of-somebody-else # it stayed, or this fails
 	@$(MAKE) --no-print-directory uninstall PREFIX=/usr DESTDIR="$(CURDIR)/target/stage"
 	@python3 -I scripts/check_install.py target/stage --gone
+	@test ! -e target/stage/usr/share/licenses/beonux-i18n
 
 clean:
 	@cargo clean

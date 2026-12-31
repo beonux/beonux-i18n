@@ -42,10 +42,29 @@ pub fn run(arguments: &[String], load: Load) -> Answer {
         ["--help"] => Ok(right(USAGE.into())),
         _ => Err(usage()),
     };
-    result.unwrap_or_else(|why| Answer {
-        text: why + "\n",
-        code: 2,
+    result.unwrap_or_else(|why| {
+        // Only the usage has lines of its own.
+        let why = if why == usage() { why } else { shown(&why) };
+        Answer {
+            text: why + "\n",
+            code: 2,
+        }
     })
+}
+
+/// A text from a file or from the person, with its control signs and its signs that turn the
+/// direction of reading written out. They can move the cursor, hide a line or begin a new one.
+fn shown(text: &str) -> String {
+    let turns = |sign| matches!(sign, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}');
+    let mut all = String::with_capacity(text.len());
+    for sign in text.chars() {
+        if sign.is_control() || turns(sign) {
+            all.extend(sign.escape_default());
+        } else {
+            all.push(sign);
+        }
+    }
+    all
 }
 
 fn usage() -> String {
@@ -76,7 +95,7 @@ fn right(text: String) -> Answer {
 
 fn city(zone: &str) -> Answer {
     let own = zone.rsplit('/').next().unwrap_or(zone).replace('_', " ");
-    right(cities::french(zone).map_or(own, str::to_owned) + "\n")
+    right(cities::french(zone).map_or_else(|| shown(&own), str::to_owned) + "\n")
 }
 
 fn open(file: &str, load: Load) -> Result<Vec<Entry>, String> {
@@ -112,11 +131,19 @@ fn report(places: &[(&str, Finding)], unused: &[String], texts: usize) -> Answer
         } = finding;
         let _ = writeln!(
             text,
-            "{file}:{line}: {rule}: {why}\n    {english}\n    {french}"
+            "{}:{line}: {rule}: {}\n    {}\n    {}",
+            shown(file),
+            shown(why),
+            shown(english),
+            shown(french)
         );
     }
     for line in unused {
-        let _ = writeln!(text, "This exception is not needed any more: {line}");
+        let _ = writeln!(
+            text,
+            "This exception is not needed any more: {}",
+            shown(line)
+        );
     }
     let notes = places
         .iter()
@@ -157,9 +184,9 @@ fn compare(files: &[&str], load: Load) -> Result<Answer, String> {
     }
     let mut text = String::new();
     for (english, french) in forms.iter().filter(|(_, french)| french.len() > 1) {
-        let _ = writeln!(text, "{english}");
+        let _ = writeln!(text, "{}", shown(english));
         for (form, seen) in french {
-            let _ = writeln!(text, "    {form}  ({})", seen.join(", "));
+            let _ = writeln!(text, "    {}  ({})", shown(form), shown(&seen.join(", ")));
         }
     }
     Ok(right(text))

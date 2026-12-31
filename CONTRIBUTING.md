@@ -15,4 +15,4 @@ Write the test first in `tests/check.rs`: a right text that passes and a wrong o
 
 ## Typography
 
-Write command output as plain terminal text. Use Beonux Sans in illustrated release notes. [Beonux typography standard](https://github.com/beonux/beonux-fonts/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).
+Write command output as plain terminal text. Use Beonux Sans in illustrated release notes. [Beonux typography standard](https://github.com/beonux/beonux-fonts/blob/main/docs/TYPOGRAPHY.md).
