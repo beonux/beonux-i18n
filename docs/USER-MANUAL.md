@@ -49,7 +49,13 @@ When nothing needs an exception any more, the check fails and names it, so the l
 
 ## In the CI of a program
 
-The command ends with 0 when all is right, with 1 when there is something to repair, and with 2 when the call is wrong or a file cannot be read. So one line is enough:
+The command ends with a number:
+
+- 0: all is right
+- 1: there is something to repair
+- 2: the call is wrong, or it cannot read a file
+
+So one line is enough:
 
 ```sh
 beonux-i18n check languages/fr.txt
