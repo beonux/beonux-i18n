@@ -11,7 +11,7 @@
 # make anneal    what is proved about the compiled Rust, checked by Anneal
 # make licences  every file names its licence (reuse)
 
-.PHONY: check test fmt lint doc deny complexity dependencies names pages coverage bench seeds fuzz lean anneal licences build install verify-install clean
+.PHONY: uninstall check test fmt lint doc deny complexity dependencies names pages coverage bench seeds fuzz lean anneal licences build install verify-install clean
 PREFIX ?= /usr/local
 DESTDIR ?=
 
@@ -84,11 +84,26 @@ install: build
 	@install -Dm0644 man/beonux-i18n.1 "$(DESTDIR)$(PREFIX)/share/man/man1/beonux-i18n.1"
 	@install -Dm0644 -t "$(DESTDIR)$(PREFIX)/share/licenses/beonux-i18n" \
 		LICENSES/MIT.txt LICENSES/Apache-2.0.txt LICENSES/Unicode-3.0.txt
+	@install -Dm0644 completions/beonux-i18n.bash "$(DESTDIR)$(PREFIX)/share/bash-completion/completions/beonux-i18n"
+	@install -Dm0644 completions/beonux-i18n.fish "$(DESTDIR)$(PREFIX)/share/fish/vendor_completions.d/beonux-i18n.fish"
+	@install -Dm0644 completions/_beonux-i18n "$(DESTDIR)$(PREFIX)/share/zsh/site-functions/_beonux-i18n"
+
+uninstall:
+	@rm -f "$(DESTDIR)$(PREFIX)/bin/beonux-i18n" \
+		"$(DESTDIR)$(PREFIX)/share/bash-completion/completions/beonux-i18n" \
+		"$(DESTDIR)$(PREFIX)/share/fish/vendor_completions.d/beonux-i18n.fish" \
+		"$(DESTDIR)$(PREFIX)/share/man/man1/beonux-i18n.1" \
+		"$(DESTDIR)$(PREFIX)/share/zsh/site-functions/_beonux-i18n"
+	@rm -rf "$(DESTDIR)$(PREFIX)/share/licenses/beonux-i18n"
 
 verify-install:
+	@rm -rf target/stage
 	@$(MAKE) --no-print-directory install PREFIX=/usr DESTDIR="$(CURDIR)/target/stage"
 	@python3 -I scripts/check_install.py target/stage
 	@python3 -I scripts/check_manual.py man/beonux-i18n.1 target/stage/usr/bin/beonux-i18n
+	@python3 -I scripts/check_completions.py target/stage/usr/bin/beonux-i18n
+	@$(MAKE) --no-print-directory uninstall PREFIX=/usr DESTDIR="$(CURDIR)/target/stage"
+	@python3 -I scripts/check_install.py target/stage --gone
 
 clean:
 	@cargo clean

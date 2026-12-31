@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - Unreleased
 
+### Highlights
+
+* **One word list**: the same thing has the same French word in every window of Beonux.
+* **French typography**: spaces, quotation marks and capitals are checked in every translation.
+* **Exceptions that end**: one that nothing needs any more is a fault, so the list stays short.
+
+### Changes
+
+- A release is described in the layout of the organisation: highlights, changes, checksums. Each package is built, installed,
+  used and taken away on Debian, Ubuntu, Fedora and Arch Linux before a release.
+- `KEYS.asc` has the owner's keys, and `docs/VERIFYING.md` says how to check a commit, a tag and a file with them.
+- bash, fish and zsh offer the options on Tab.
 - `docs/DEPENDENCIES.md` gives the reason for each package from elsewhere, and `make dependencies` fails when one has none. A security
   report gets an answer within 14 days.
 - The check for functions that are hard to read measures every Rust and Python file that git knows. It had a list of folders.

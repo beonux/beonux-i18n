@@ -1,0 +1,14 @@
+#compdef beonux-i18n
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+local -a commands=(
+    'check:Check French texts'
+    'compare:Show texts with more than one French form'
+    'city:The French name of a city'
+)
+_arguments \
+    '--except[A file of exceptions]' \
+    '--version[Show the version]' \
+    '1:command:{_describe command commands}' \
+    '*:file:_files' \
+    && return 0

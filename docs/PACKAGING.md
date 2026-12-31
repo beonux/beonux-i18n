@@ -2,7 +2,7 @@
 
 # Packaging beonux-i18n
 
-For people who make a package for a distribution. Nothing is released yet; the addresses below are those that a release will have. [`pkg/`](../pkg/) has a recipe for Arch and one for Debian and Ubuntu.
+For people who make a package for a distribution. Nothing is released yet; the addresses below are those that a release will have. [`pkg/`](../pkg/) has recipes for Arch Linux, Fedora, and Debian and Ubuntu. Before each release, CI builds the package on Debian, Ubuntu, Fedora and Arch Linux, installs it, uses it and takes it away.
 
 ## What you take
 
@@ -51,6 +51,7 @@ make install PREFIX=/usr DESTDIR=/the/folder/of/your/package
 | :--- | :--- |
 | `bin/beonux-i18n` | The program. It opens no file but those that are named |
 | `share/man/man1/beonux-i18n.1` | The manual page |
+| `share/bash-completion/completions/`, `share/fish/vendor_completions.d/`, `share/zsh/site-functions/` | What each shell offers on Tab |
 | `share/licenses/beonux-i18n/` | The licences |
 
 `make verify-install` compares an installation with this list.
