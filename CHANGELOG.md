@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- [COMPARISON.md](docs/COMPARISON.md) has the steps for people who come from another tool.
+- CI checks the form of every page.
 - A release is described in the layout of the organisation: highlights, changes, checksums. Each package is built, installed,
   used and taken away on Debian, Ubuntu, Fedora and Arch Linux before a release.
 - `KEYS.asc` has the owner's keys, and `docs/VERIFYING.md` says how to check a commit, a tag and a file with them.

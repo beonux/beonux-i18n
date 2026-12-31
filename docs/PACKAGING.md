@@ -15,6 +15,8 @@ A release has these files, and `SHA256SUMS` over all of them:
 | `beonux-i18n-VERSION.spdx.json` | The list of parts |
 | `PKGBUILD` | The recipe for Arch, with the checksum of this release |
 
+There is no static program for musl: the built files need the C library of glibc. On Alpine Linux and other systems with musl, build it from the source.
+
 ## Check where it comes from
 
 The tag is signed with the owner's key. The keys that count are those of [the owner's account on GitHub](https://github.com/sebastienrousseau.keys).
