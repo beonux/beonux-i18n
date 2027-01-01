@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
-- Control signs in a text are written out, as `\u{1b}`. Before, a file of translations could give orders to the terminal or write a line of its own into a log.
+- Control signs in a text are written out, as `\u{1b}`, so that a file of translations cannot give orders to the terminal.
 - `make uninstall` takes away each file by its name, and a folder only when it is empty.
 - A release has its list of parts as CycloneDX too, beside SPDX. Tests hold the text of a release, both lists and the form of the pages.
 - [COMPARISON.md](docs/COMPARISON.md) has the steps for people who come from another tool.
