@@ -92,7 +92,7 @@ fr.txt:1: word: The word list has Écrans
 1 texts, 1 to repair, 0 without French
 ```
 
-The program ends with 0 when all is right, with 1 when there is something to repair, and with 2 when a file cannot be read.
+The program ends with 0 when all is right, and with 1 when there is something to repair. It ends with 2 when a file cannot be read.
 
 ---
 
@@ -123,6 +123,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-music](https://github.com/beonux/beonux-music) | Audio Player. In preparation. | Apps |
 | [beonux-terminal](https://github.com/beonux/beonux-terminal) | Terminal, for people who type commands. In preparation. | Apps |
 | [beonux-calculator](https://github.com/beonux/beonux-calculator) | Calculator, with exact fractions, units and a list of sums. In preparation. | Apps |
+| [beonux-app-store](https://github.com/beonux/beonux-app-store) | Apps: find and get what does a task. In preparation. | Apps |
 | [beonux-calendar](https://github.com/beonux/beonux-calendar) | Calendar, kept in one file on the computer. In preparation. | Apps |
 | [beonux-clock](https://github.com/beonux/beonux-clock) | Clock: world times, alarms, a stopwatch and timers. In preparation. | Apps |
 | [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
