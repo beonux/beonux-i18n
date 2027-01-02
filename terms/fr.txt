@@ -7,7 +7,7 @@
 [whole]
 Accessibility = Accessibilité
 Appearance = Apparence
-Apps = Applications
+Apps = Apps
 Audio Player = Lecteur audio
 Balloon = Montgolfière
 Bar = Barre
